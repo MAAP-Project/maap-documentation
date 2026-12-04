@@ -99,13 +99,13 @@ project:
       - file: technical_tutorials/working_with_r/vector_data_visualization.ipynb
     - file: technical_tutorials/ogc.md
       children:
-      - file: technical_tutorials/ogc/build_application_packages.ipynb
-      - file: technical_tutorials/ogc/software_overview.ipynb
       - file: technical_tutorials/ogc/start_hub_workspace.ipynb
+      - file: technical_tutorials/ogc/build_application_packages.ipynb
       - file: technical_tutorials/ogc/submit_job.ipynb
       - file: technical_tutorials/ogc/transition_to_ogc.ipynb
       - file: technical_tutorials/ogc/ogc_app_pack_gha.ipynb
       - file: technical_tutorials/ogc/ogc_examples.ipynb
+      - file: technical_tutorials/ogc/software_overview.ipynb
       - file: technical_tutorials/ogc/FAQ.ipynb
     - file: technical_tutorials/dps_tutorial/DPS_runner_template.ipynb
       hidden: true
