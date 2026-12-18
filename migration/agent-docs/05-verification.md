@@ -42,7 +42,7 @@ DOM counts on the live Sphinx page vs the MyST build (`probe_sphinx_pages.py` /
 | `work_with_git` (inline `<img height=450>`) | 18 images | 18 images | yes |
 | `user_data/stac_metadata` | 33 `<sup>` | `{sup}` roles (spike page showed `<sup>` rendering) | yes |
 | `getting_started/about_maap` (`###` first heading) | title "About the Multi-Mission…" | same title lifted from the `###` heading | yes |
-| `visualize_lonboard` (widget views, no state) | text fallback | text fallback | yes |
+| `visualize_lonboard` (lonboard widget views) | text fallback (no state saved) | 4 interactive maps after hub re-execution + anywidget plugin (C10) | improved |
 | `search/searching_the_stac_catalog` (pystac `<style>`) | 5 outputs, 2 images | 2 images, page renders | yes |
 | `index` | attention box + section list | attention box + section list (`{toc}` project) | yes |
 | `technical_tutorials` (section page) | intro + nested toctree list | intro + `{toc}` children depth 2 | yes |

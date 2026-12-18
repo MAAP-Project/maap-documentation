@@ -108,6 +108,40 @@ MAAP sign-up page…") that the author probably meant to be inside the box. Both
 Sphinx and MyST render it as a code block *outside* the box. Worth a content
 fix by the page owner: un-indent it, or move it into the box.
 
+## C10. Lonboard maps in `visualize_lonboard` never rendered — FIXED (2026-12-15)
+
+Not a migration regression: the Sphinx `master` site shows the same "Jupyter
+kernel connection is required" placeholder for all 4 maps (cells 21, 22, 29, 33).
+The notebook was saved without `metadata.widgets`, so each
+`widget-view+json` output points at a model that was never stored. Neither
+nbsphinx nor stock mystmd can draw it.
+
+Fix (branch `fix/missing-lonboard`): the `myst-anywidget-static-export` plugin
+(v0.3.2) in `myst.yml`, plus the `docs/widgets/strip_page_widgets.py` post-build
+step, both taken from `feat/nisar-widgets` (`92965aa`, `2721bcc`). How it works:
+`docs/widgets/README.md`. The notebook was re-executed on the hub with nbconvert
+(Python 3.13.13, anywidget model `~0.9.*`). Source cells are unchanged; only outputs
+and `metadata.widgets` changed. The plugin does nothing to other notebooks: a build
+with it and one without differed only in random node `key`/`id` values.
+
+Results (local `make build` + `make serve`, headless Chrome, no kernel):
+- All 4 maps render and pan/zoom. Colours match the code: `viz()` default pink on
+  the dark basemap; green; viridis_r by `m.agb`; tab20 by species.
+- 5 reloads: no console errors, no deck.gl "Multiple new layers with same id".
+  The multi-map race seen before (with raster layers) did not show up.
+- After a TOC anchor click and after navigating away and back, the maps re-mount
+  correctly. Dark theme is fine (the map keeps its own basemap).
+- **Weight:** the notebook in git is now 15.4 MB (was about 60 KB). Almost all of
+  it is the same 3.4 MB lonboard JS bundle stored once per map. On the site: page
+  JSON 1.6 MB (`strip_page_widgets` removed 15.3 MB of duplicated state), plus one
+  shared 3.5 MB JS sidecar. The "download notebook" copy of the `.ipynb` is 15.4 MB.
+
+**Content note for the authors (not changed by us):** in the viridis map only 2
+points are visible. The CalVal file has 58 rows at only 17 locations. 15 locations
+have no `m.agb` (NaN, which matplotlib maps to a fully transparent colour), and at the
+2 locations with values, the low-biomass yellow row is drawn last on top of the
+others. The map shows what the code produces.
+
 ## Pre-existing content issues found during migration (not caused by it)
 
 - `technical_tutorials/dps_tutorial/*.ipynb`: links written as
