@@ -28,6 +28,7 @@ project:
     - file: science/ATL08/ATL08.ipynb
     - file: science/NISAR/NISAR_access.ipynb
     - file: science/NISAR/NISAR_DEM.ipynb
+    - file: science/NISAR/NISAR_BIOMASS_fused_zarr_cube.ipynb
     - file: science/ESA_BIOMASS/ESA_BIOMASS_Data_Access.ipynb
     - file: science/ESA_BIOMASS/ESA_BIOMASS_Simulated_Data_Access.ipynb
     - file: science/OPERA/OPERA_Surface_Displacement.ipynb
